@@ -61,6 +61,8 @@ class CannOpsMath(Package):
     variant('opkernel', default=False, description='Build binary kernel')
 
     variant('u', default=False, description='Build and run all unit tests')
+    conflicts("+u", when="@9.2.0,master+pkg~runfile",
+              msg="Disable +u to build the installable package; run unit tests separately.")
     variant('noexec', default=False, description='Only compile ut, do not execute')
     variant('cov', default=False, description='Enable code coverage for unit tests')
     variant('asan', default=False, description='Enable ASAN (Address Sanitizer)')
