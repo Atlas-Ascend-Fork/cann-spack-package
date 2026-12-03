@@ -27,7 +27,7 @@ class CannOpsCv(Package):
     version("9.1.0", commit="955131cce8eb03e81edaccb665b61d25b45d2211")
     version("9.2.0", commit="bd11a6e04f077093097a89c6e68f2f133d3fedb2")
 
-    variant('runfile', default=False, description='install from run file rather than build form source')
+    variant('runfile', default=False, description='install from run file rather than build from source')
     variant('pkg', default=True, description='Build run package with kernel bin')
     variant('jit', default=False, description='Build run package without kernel bin')
     variant('soc', default="none", description='Compile for specified Ascend SoC (comma-separated for multiple)')

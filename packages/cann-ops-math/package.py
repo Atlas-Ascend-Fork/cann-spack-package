@@ -47,7 +47,7 @@ class CannOpsMath(Package):
         depends_on(f"cann-toolkit@{v}", type=['build', 'run'], when=f"@{v}")
     depends_on(f"cann-toolkit@9.0.0-beta.2", type=['build', 'run'], when="@master")
 
-    variant('runfile', default=False, description='install from run file rather than build form source')
+    variant('runfile', default=False, description='install from run file rather than build from source')
     variant('pkg', default=True, description='Build run package with kernel bin')
     variant('jit', default=False, description='Build run package without kernel bin')
     variant('soc', default="none", description='Compile for specified Ascend SoC (comma-separated for multiple)')

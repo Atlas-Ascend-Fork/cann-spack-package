@@ -41,7 +41,7 @@ class CannOpsNn(Package):
     depends_on(f"cann-toolkit@9.0.0-beta.2", type=['build', 'run'], when="@master")
 
     variant('runfile', default=False,
-            description='install from run file rather than build form source')
+            description='install from run file rather than build from source')
     variant('pkg', default=True,
             description='Build package')
 

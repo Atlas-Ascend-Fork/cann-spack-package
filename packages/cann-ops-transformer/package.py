@@ -28,7 +28,7 @@ class CannOpsTransformer(Package):
     version("9.2.0", commit="4969c54780d9c3ed044cee64908a245fd83cc8ea")
 
     variant('runfile', default=False,
-            description='install from run file rather than build form source')
+            description='install from run file rather than build from source')
     variant('pkg', default=True,
             description='Build package')
 
