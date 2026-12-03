@@ -8,13 +8,13 @@ package.py文件描述CANN各开源组件的版本、依赖、构建打包指令
 > 兼容性说明：本仓库的 package.py 使用 Spack v1.0 引入的 `spack_repo` 包命名空间，需要 **Spack v1.0.0 及以上版本**（推荐使用最新稳定版本）。
 
 ## 适用场景
+
 * Spack 是一款专为高性能计算 (HPC) 和科学计算设计的灵活软件包管理器，支持依赖自动解析、下载、编译和安装，在本地构建复杂的软件栈，同时支持多版本并存，互不干扰。
 * spack 通过绑定本仓库后，可以使用spack install命令快速安装CANN组件，并自动解析下载组件运行时需要的依赖软件，一键构建算子开发运行环境。具体操作步骤参考[快速开始](#快速开始)
 
-
 ## 🏗️ 仓库结构
 
-```
+```text
 仓库根目录/
 ├── packages/               # 所有 package.py 文件
 │   ├── cann-project1/           # 项目1的package定义
@@ -60,7 +60,7 @@ spack env activate cann-env
 
 # 安装最新版
 spack add cann-toolkit
-spack install 
+spack install
 
 # 安装特定版本
 spack add cann-toolkit@8.5.0
@@ -87,34 +87,33 @@ from spack.package import *
 
 class {项目名大驼峰命名法}(Package):
     """{项目简短描述}"""
-    
+
     homepage = "{项目主页URL}"
     url = "{源码下载URL}"
     git = "{Git仓库URL}"
-    
 
     # 版本定义
     version("main", branch="main")
     version("{版本号}", tag="{标签名}", sha256="{SHA256值}")
-    
+
     # 依赖
     depends_on("{依赖包名}")
     depends_on("{依赖包名}@{版本范围}")
     depends_on("{依赖包名}+{变体}")
-    
+
     # 变体选项
     variant("{变体名}", default=True, description="{变体描述}")
-    
+
     # 构建阶段
     def setup_build_environment(self, env):
         pass
-    
+
     def configure_args(self):
         args = []
         if "+{变体}" in self.spec:
             args.append("--enable-{功能}")
         return args
-    
+
     def install(self, spec, prefix):
         # 安装逻辑
         configure("--prefix=" + prefix, *self.configure_args())
@@ -125,14 +124,17 @@ class {项目名大驼峰命名法}(Package):
 ## ❓ 常见问题
 
 ### 安装失败怎么办？
+
 - 查看详细日志：`spack install -v {包名}`
 - 检查构建日志：`spack build-env {包名} bash`
 - 确认依赖是否满足：`spack spec {包名}`
 
 ### 如何更新现有包？
+
 直接编辑对应的 `package.py` 文件并提交 PR。
 
 ### spack常用命令
+
 ```bash
 #查看当前环境列表：
 spack env list
@@ -235,4 +237,3 @@ spack config edit packages
 - [社区网站](https://gitcode.com/cann)
 
 ---
-
