@@ -1,5 +1,7 @@
 # CANN社区项目 Spack 包仓库
 
+简体中文 | [English](./README_en.md)
+
 ## 📦 概述
 
 本仓库管理 CANN社区 维护的spack软件包集合（如cann-toolkit、cann-ops等），核心文件为Spack package 定义文件（`package.py`），需要搭配[spack包管理器](https://gitcode.com/GitHub_Trending/sp/spack)一起使用。
