@@ -17,14 +17,14 @@ The package.py files describe the versions, dependencies, and build and packagin
 ## 🏗️ Repository Structure
 
 ```text
-*Repository root*/
-├── packages/               # *All package.py files*
-│   ├── cann-project1/           # *Package definition of project 1*
+Repository root/
+├── packages/               # All package.py files
+│   ├── cann-project1/           # Package definition of project 1
 │   │   └── package.py
-│   ├── cann-project2/           # *Package definition of project 2*
+│   ├── cann-project2/           # Package definition of project 2
 │   │   └── package.py
 │   └── ...
-├── repo.yaml            # *Spack repository configuration*
+├── repo.yaml            # Spack repository configuration
 ├── spack-repo-index.yaml
 └── README.md
 ```
@@ -36,7 +36,7 @@ The package.py files describe the versions, dependencies, and build and packagin
 ```bash
 # Clone the repository
 git clone --depth=1 https://gitcode.com/cann/cann-spack-package.git
-spack repo add {*repository_local_absolute_path*}
+spack repo add {repository_local_absolute_path}
 ```
 
 You can also manually edit `~/.spack/repos.yaml`, add the following entry to the existing `repos` mapping (keep the existing repository entries), and replace the example path with the local absolute path of the repository:
@@ -78,8 +78,8 @@ spack info cann-toolkit
 
 ```bash
 # Create the project directory
-mkdir -p packages/{*project_name*}
-touch packages/{*project_name*}/package.py
+mkdir -p packages/{project_name}
+touch packages/{project_name}/package.py
 ```
 
 ### 2. Write a package.py template
@@ -87,24 +87,24 @@ touch packages/{*project_name*}/package.py
 ```python
 from spack.package import *
 
-class {*project_name_in_upper_camel_case*}(Package):
-    """{*brief_project_description*}"""
+class {project_name_in_upper_camel_case}(Package):
+    """{brief_project_description}"""
 
-    homepage = "{*project_homepage_url*}"
-    url = "{*source_code_download_url*}"
-    git = "{*git_repository_url*}"
+    homepage = "{project_homepage_url}"
+    url = "{source_code_download_url}"
+    git = "{git_repository_url}"
 
     # Version definitions
     version("main", branch="main")
-    version("{*version_number*}", tag="{*tag_name*}", sha256="{*sha256_value*}")
+    version("{version_number}", tag="{tag_name}", sha256="{sha256_value}")
 
     # Dependencies
-    depends_on("{*dependency_package_name*}")
-    depends_on("{*dependency_package_name*}@{*version_range*}")
-    depends_on("{*dependency_package_name*}+{*variant*}")
+    depends_on("{dependency_package_name}")
+    depends_on("{dependency_package_name}@{version_range}")
+    depends_on("{dependency_package_name}+{variant}")
 
     # Variant options
-    variant("{*variant_name*}", default=True, description="{*variant_description*}")
+    variant("{variant_name}", default=True, description="{variant_description}")
 
     # Build phases
     def setup_build_environment(self, env):
@@ -112,8 +112,8 @@ class {*project_name_in_upper_camel_case*}(Package):
 
     def configure_args(self):
         args = []
-        if "+{*variant*}" in self.spec:
-            args.append("--enable-{*feature*}")
+        if "+{variant}" in self.spec:
+            args.append("--enable-{feature}")
         return args
 
     def install(self, spec, prefix):
@@ -127,12 +127,12 @@ class {*project_name_in_upper_camel_case*}(Package):
 
 ### What if installation fails?
 
-- View detailed logs: `spack install -v {*package_name*}`
-- View existing build logs: `spack logs {*package_name*}`. For packages whose installation failed and that are not yet installed, you need to keep the build staging directory and the log files in it, or directly open the log path output when the installation fails.
+- View detailed logs: `spack install -v {package_name}`
+- View existing build logs: `spack logs {package_name}`. For packages whose installation failed and that are not yet installed, you need to keep the build staging directory and the log files in it, or directly open the log path output when the installation fails.
   For installed packages, the build logs saved in the installation directory are read.
-  This command outputs the complete logs to standard output; if the logs are long, use `spack logs {*package_name*} | less` to view them page by page.
-- Troubleshoot in the same build environment: `spack build-env {*package_name*} bash`
-- Verify that the dependencies are satisfied: `spack spec {*package_name*}`
+  This command outputs the complete logs to standard output; if the logs are long, use `spack logs {package_name} | less` to view them page by page.
+- Troubleshoot in the same build environment: `spack build-env {package_name} bash`
+- Verify that the dependencies are satisfied: `spack spec {package_name}`
 
 ### How to update an existing package?
 
