@@ -53,6 +53,7 @@ class CannOpsMath(Package):
     variant('soc', default="none", description='Compile for specified Ascend SoC (comma-separated for multiple)')
     variant('vendor_name', default="none", description='Specify custom operator package vendor name')
     variant('ops', default="none", description='Compile specified operators (comma-separated for multiple)')
+    requires('ops=none', when='+runfile', msg='+runfile requires ops=none. Use ~runfile to select operators.')
     variant('j', default="8", description='Compile thread nums, default is 8, eg: -j8', multi=False)
     variant('O', default="none", description='Compile optimization options, support [O0 O1 O2 O3], eg:-O3')
     variant('debug', default=False, description='Build with debug mode')

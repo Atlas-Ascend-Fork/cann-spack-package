@@ -52,6 +52,7 @@ class CannOpsTransformer(Package):
 
     variant('custom_ops', default=False,
             description='Build custom operators')
+    conflicts('+custom_ops', when='+runfile', msg='+custom_ops requires a source build (~runfile).')
 
     variant('jit', default=False,
             description='Build run package without kernel bin')
